@@ -67,4 +67,4 @@ jobs:
         with:
           name: ${{ env.BACKUP_FILE }}
           path: "*.sql"
-          retention-days: 2
+          retention-days: 365

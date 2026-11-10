@@ -15,19 +15,6 @@ const db = mysql.createPool({
     connectAttributes: {
         isolation_level: 'REPEATABLE-READ'
     },
-    // fix collation and charset issues
-    charset: 'utf8mb4',
-    collation: 'utf8mb4_0900_ai_ci'
 });
-
-// const checkDBConnection = async () => {
-//     try {
-//         const result = await db.query('show tables;');
-//         return result;
-//     } catch (error) {
-//         console.error("Error connecting to the database:", error);
-//         throw error;
-//     }
-// };
 
 export { db }
