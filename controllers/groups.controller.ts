@@ -10,6 +10,7 @@ import getCurrentUserGroupsQuery from "../db/queries/group/getCurrentUserGroups.
 import createGroupQuery from "../db/queries/group/createGroup.sql";
 import joinGroupQuery from "../db/queries/group/joinGroup.sql";
 import getGroupCodesQuery from "../db/queries/group/getGroupCodes.sql";
+import getGroupByCodeQuery from "../db/queries/group/getGroupByCode.sql";
 import { IGroup } from "../models/group.model.js";
 import {
   listGroupDetails,
@@ -52,7 +53,7 @@ export const createGroup = async (req: AuthenticatedRequest, res: Response) => {
     ]);
     res.status(201).json(showMessage(`Group created successfully`, groupCode));
   } catch (error: any) {
-    LOG("Error fetching groups for user", true, error);
+    LOG("Error creating group", true, error);
     res.status(500).json({ error: "Internal Server Error" });
   }
 };
@@ -60,10 +61,14 @@ export const createGroup = async (req: AuthenticatedRequest, res: Response) => {
 export const joinGroup = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const { userId, groupCode } = req.body;
+    const groupExists = await executeQuery(getGroupByCodeQuery, [groupCode]);
+    if (groupExists.length === 0) {
+      throw new Error("Group not found");
+    }
     await executeTransaction(joinGroupQuery, [userId, groupCode]);
     res.status(200).json(showMessage("User added to group successfully"));
   } catch (error: any) {
-    LOG("Error fetching groups for user", true, error);
+    LOG("Error joining group", true, error);
     res.status(404).json({ error: error.message });
   }
 };
