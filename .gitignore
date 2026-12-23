@@ -1,11 +1,3 @@
-node_modules
+ENV
 *.env
-dbsize.sql
-generateUsers.js
-stressTest.js
-users.csv
-users.failures.json
-users.json
-dist/
-dist-old/
-dist-new/
+__pycache__/
