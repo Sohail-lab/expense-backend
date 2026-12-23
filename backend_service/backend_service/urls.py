@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import redirect
 
 urlpatterns = [
+    path('', lambda request: redirect('auth/login/')),
     path('admin/', admin.site.urls),
     path('', include('core_auth.urls')),
-    path('', include('core_app.urls'))
+    path('app/', include('core_app.urls'))
 ]
